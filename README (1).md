@@ -24,6 +24,7 @@
 - [Key features](#key-features)
 - [Demonstration](#demonstration)
 - [System operation](#system-operation)
+- [Circuit Diagram](#circuit-diagram)
 - [Hardware architecture](#hardware-architecture)
 - [Validation and test results](#validation-and-test-results)
 - [Known limitations](#known-limitations)
@@ -195,7 +196,11 @@ sequenceDiagram
     Pi->>Pi: Finish recording and encrypt
     Pi->>SD: Save encrypted_video.bin
 ```
- 
+
+## Circuit Diagram
+![Circuit Diagram](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/6957b2d0765f3821380ff5d1bae107beeb4e6a79/images/Circuit%20Diagram.png)
+
+
 ## Hardware architecture
  
 | Component | Interface | Purpose |
@@ -211,9 +216,7 @@ sequenceDiagram
 | 5 V supply | – | Pi power |
 | 12 V LiPo battery | – | Primary source |
  
-<div align="center">
-<img src="media/circuit-diagram.png" alt="Circuit diagram" width="750">
-</div>
+
  
 > [!WARNING]
 > Power the SIM800L from the ~4 V regulator output, **not** from 5 V. Connect all grounds together.
