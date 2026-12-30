@@ -22,12 +22,12 @@
 - [Overview](#overview)
 - [Motivation and problem statement](#motivation-and-problem-statement)
 - [Key features](#key-features)
-- [Demonstration](#demonstration)
-- [System operation](#system-operation)
+- [System Operation](#system-operation)
 - [Circuit Diagram](#circuit-diagram)
-- [Hardware architecture](#hardware-architecture)
+- [Hardware Architecture](#hardware-architecture)
 - [Validation and test results](#validation-and-test-results)
 - [Known limitations](#known-limitations)
+- [Demonstration](#demonstration)
 - [Team](#team)
  
 ## Overview
@@ -51,7 +51,7 @@ After a road accident, help can arrive late because nobody knows it happened or 
 | 🔒 | Data Security | Stores the clip as an encrypted `.bin` file (Using Basic XOR Operation with a secret key) |
  
 
-## System operation
+## System Operation
  
 The firmware behaves as a two-state machine: **monitoring** (nominal driving) and **emergency** (event triggered).
  
@@ -201,7 +201,7 @@ sequenceDiagram
 ![Circuit Diagram](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/6957b2d0765f3821380ff5d1bae107beeb4e6a79/images/Circuit%20Diagram.png)
 
 
-## Hardware architecture
+## Hardware Architecture
  
 | Component | Interface | Purpose |
 |---|---|---|
@@ -245,18 +245,16 @@ sequenceDiagram
 - **Encryption is a prototype placeholder.** XOR does not provide real security or tamper protection. AES-256 is the planned replacement.
 - The SIM800L works only on 2G networks.
 
- ## Demonstration
- 
-> 🎬 **YouTube link space:** demo coming soon.
- 
-<!-- Replace VIDEO_ID (both places), move these lines out of the comment and delete the line above.
- 
+## Demonstration and Video Proof
+
+> 🎬 **Watch on YouTube:** [youtu.be/DLb6AJZt7CM](https://youtu.be/DLb6AJZt7CM)
+
 <div align="center">
-<a href="https://www.youtube.com/watch?v=VIDEO_ID">
-<img src="https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg" alt="Watch the demo on YouTube" width="640">
+<a href="https://youtu.be/DLb6AJZt7CM">
+<img src="https://img.youtube.com/vi/DLb6AJZt7CM/hqdefault.jpg" alt="Watch the demo on YouTube" width="640">
 </a>
+<p><b>▶ Click the image to watch the demo</b></p>
 </div>
--->
  
 ## Team
  
