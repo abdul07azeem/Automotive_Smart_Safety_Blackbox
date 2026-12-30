@@ -119,29 +119,65 @@ The call draws attention at once, and the message gives responders a map link. T
  
 ### 6. Encryption and non-volatile storage
  
-After recording finishes, the video is encrypted and written to `encrypted_video.bin`, so it cannot be opened directly in a media player.
+Once recording is complete, the firmware encrypts the clip and writes the result to the microSD card as `encrypted_video.bin`. The card is **non-volatile memory**, so the file survives even if the device loses power after it has been written.
  
-> 📷 **Image space:** Console output of a full crash run
+**Why encrypt?** Crash footage is evidence and may show people and places. Encryption means the file cannot simply be opened in a media player by whoever picks up the card.
  
-<!-- Add the file, then move this line out of the comment:
-![Console output of a full crash run](media/console-output.png)
--->
+**Encryption pipeline**
+ 
+1. **Finalise the recording:** the clip holding the pre-event and post-event video is completed.
+2. **Apply the cipher:** the video bytes are combined with a secret key using the XOR operation.
+3. **Write to storage:** the encrypted output is saved as a `.bin` file.
+4. **Confirm:** the console reports the saved file path.
+ 
+```
+video byte      1 0 1 1 0 0 1 0
+key byte        0 1 1 0 1 0 0 1
+                ---------------   XOR
+encrypted byte  1 1 0 1 1 0 1 1
+```
+ 
+
+ 
+> [!NOTE]
+> XOR is used to demonstrate the workflow in this prototype. It is not strong encryption; AES-256 is the planned replacement.
  
 ### 7. Data retrieval and decryption
  
-An authorised user applies the key to recover the video. XOR is symmetric, so the same operation and key both encrypt and decrypt:
+After an incident, the recorded evidence is recovered from the microSD card. Only someone who holds the **secret key** is meant to be able to turn `encrypted_video.bin` back into a playable video.
+ 
+**Retrieval procedure**
+ 
+1. **Collect the card:** remove the microSD card from the unit, or copy the file from the Pi.
+2. **Preserve the original:** work on a copy, so the recorded evidence stays untouched.
+3. **Apply the key:** run the XOR operation again with the same key used for encryption.
+4. **Review the video:** play the recovered clip to reconstruct the events before and after the impact.
+ 
+```mermaid
+flowchart LR
+    A[encrypted_video.bin] --> C[XOR decryption]
+    B[Secret key] --> C
+    C --> D[Recovered video]
+    D --> E[Accident analysis]
+```
+ 
+**Why the same key works**
+ 
+XOR is **symmetric**: applying the same key a second time cancels the first. Using the byte from the encryption example:
  
 ```
-original  XOR key = encrypted
-encrypted XOR key = original
+encrypted byte  1 1 0 1 1 0 1 1
+key byte        0 1 1 0 1 0 0 1
+                ---------------   XOR
+original byte   1 0 1 1 0 0 1 0
 ```
  
-> 📷 **Image space:** Encrypted file and recovered video
+**Intended use of the recovered footage**
  
-<!-- Add the file, then move this line out of the comment:
-![Encrypted file and recovered video](media/decryption.png)
--->
- 
+- Accident reconstruction
+- Support for insurance claims
+- Assistance in legal investigation
+- 
 ### Event sequence diagram
  
 ```mermaid
