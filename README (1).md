@@ -9,9 +9,8 @@
 ![Status](https://img.shields.io/badge/status-prototype-orange)
 ![Award](https://img.shields.io/badge/TEXPLORE%202025-1st%20place-gold)
  
-[▶ Demo](#demonstration) · [System operation](#system-operation) · [Hardware architecture](#hardware-architecture) · [Results](#validation-and-test-results)
+[▶ Demo](#demonstration-and-video-proof) · [System operation](#system-operation) · [Hardware Architecture](#Hardware-Architecture) · [Results](#validation-and-test-results)
  
-<img src="media/prototype.png" alt="Prototype on a model chassis" width="800">
  
 </div>
  
@@ -24,10 +23,11 @@
 - [Key features](#key-features)
 - [System Operation](#system-operation)
 - [Circuit Diagram](#circuit-diagram)
-- [Hardware Architecture](#hardware-architecture)
+- [Hardware Architecture](#Hardware-Architecture)
 - [Validation and test results](#validation-and-test-results)
 - [Known limitations](#known-limitations)
-- [Demonstration](#demonstration)
+- [Demonstration](#demonstration-and-video-proof)
+- [Achievements](#achievements)
 - [Team](#team)
  
 ## Overview
@@ -255,6 +255,16 @@ sequenceDiagram
 </a>
 <p><b>▶ Click the image to watch the demo</b></p>
 </div>
+
+## Achievements
+ 
+The project won **1st place at two events** in 2025.
+ 
+| TEXPLORE: National Level Project Expo | INNOVEX 2025: College Level Project Exhibition |
+|:---:|:---:|
+| 🏆 1st Position, 26–27 November 2025 | 🏆 1st Prize, 5 December 2025 |
+| IEEE CMRIT Student Branch | Dept. of ECE, RajaRajeswari College of Engineering |
+| <img src="https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/c9f0d08f16434aa0d59cf214cc03cea911384c4f/Texplore%202025.png" alt="TEXPLORE certificate" width="420"> | <img src="https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/c9f0d08f16434aa0d59cf214cc03cea911384c4f/Innovex%202025.jpeg" alt="INNOVEX 2025 certificate" width="420"> |
  
 ## Team
  
