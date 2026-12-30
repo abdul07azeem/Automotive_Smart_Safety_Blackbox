@@ -67,12 +67,7 @@ flowchart TD
     H --> I[Save .bin file to microSD]
 ```
  
-> 📷 **Image space:** Block diagram
- 
-<!-- Add the file, then move this line out of the comment:
-![Block diagram](media/block-diagram.png)
--->
- 
+![Block diagram](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/086d8eed5b0113f12da426d498d9fc0398c81642/images/block-diagram.png)
 ### 1. Power-on and peripheral initialisation
  
 The 12 V battery feeds an LM2596 **DC-DC buck converter**, which provides a regulated rail of about 4 V for the GSM module. The Pi runs from a separate 5 V supply. The program then starts the camera and sensors and waits for them to be ready.
@@ -89,23 +84,16 @@ time ------------------------------------------->
  
 This means the moments *before* a crash are already captured when the crash happens, and ordinary driving does not fill the microSD card.
  
-> 📷 **Image space:** Circular buffer illustration
- 
-<!-- Add the file, then move this line out of the comment:
-![Circular buffer illustration](media/circular-buffer.png)
--->
+
+![Circular buffer illustration](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/086d8eed5b0113f12da426d498d9fc0398c81642/images/circular-buffer.png)
  
 ### 3. Impact detection
  
 The MPU6050 is a **6-axis IMU** (3-axis accelerometer and 3-axis gyroscope) read over the **I²C bus**. When acceleration exceeds the configured threshold, the event trigger fires and the system enters emergency mode. Measured **detection latency** was about 1 second.
  
 Threshold selection is a trade-off: a low value raises the **false-positive** rate (potholes, hard braking), while a high value risks **false negatives** (missed impacts).
- 
-> 📷 **Image space:** MPU6050 readings during a test impact
- 
-<!-- Add the file, then move this line out of the comment:
-![MPU6050 readings during a test impact](media/crash-detection.png)
--->
+
+![MPU6050 readings during a test impact](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/086d8eed5b0113f12da426d498d9fc0398c81642/images/crash-detection.png)
  
 ### 4. Event data capture
  
@@ -126,11 +114,8 @@ Please send help immediately.
  
 The call draws attention at once, and the message gives responders a map link. The **end-to-end alert latency** was about 13 seconds.
  
-> 📷 **Image space:** SMS and incoming call on the phone (blur phone numbers)
  
-<!-- Add the file, then move this line out of the comment:
-![SMS and incoming call on the phone (blur phone numbers)](media/alert.jpg)
--->
+![SMS and incoming call on the phone (blur phone numbers)](https://github.com/abdul07azeem/Automotive_Smart_Safety_Blackbox/blob/086d8eed5b0113f12da426d498d9fc0398c81642/images/Call%20Alert.png)
  
 ### 6. Encryption and non-volatile storage
  
